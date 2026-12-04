@@ -11,3 +11,10 @@ HTML e CSS estáticos, sem build e sem requisições externas.
 - Remover o redirecionamento padrão do Namecheap (URL Redirect Record / Redirect Domain).
 - Manter **Mail Settings = Email Forwarding** (redireciona `contact@emqubestudio.com`).
 - TXT de verificação do Google Search Console em `@` (propriedade de Domínio), necessário para o Play Console verificar o site da organização.
+
+## Logo e identidade
+
+- Símbolo: cubo isométrico com dois Ms encaixados (M³, de Murillo Minuscoli Maciel), com versão lisa (favicon e tamanhos pequenos) e versão com grade de pixels (tamanhos grandes).
+- Lettering: **Russo One** (SIL Open Font License 1.1, uso comercial livre), convertida em contornos no SVG; o "Q" é o "O" da fonte com a barra de acento. Licença em `brand/fonts/OFL-RussoOne.txt`.
+- Arquivos em `assets/logo/`: `emqube-logo*.svg` (símbolo + nome), `emqube-mark*.svg` (só o símbolo), `-grid` (com grade), `-dark` (para fundo escuro). `favicon.svg` na raiz.
+- Gerados por `python3 brand/build_logo.py` (requer `pip install fonttools brotli`). **Cores provisórias** (marinho + âmbar): para trocar a paleta, edite `PALETTES` no script e rode de novo.

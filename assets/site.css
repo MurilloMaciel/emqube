@@ -19,11 +19,12 @@ a:hover { color: var(--accent-text); }
 .skip { position: absolute; left: var(--gutter); top: -100px; padding: .75rem 1rem; background: var(--text); color: var(--bg); border-radius: .5rem; font-weight: 600; }
 .skip:focus { top: 1rem; }
 header { padding-block: 1.75rem; }
-.brand { display: inline-flex; align-items: center; gap: .625rem; font-weight: 650; font-size: 1.25rem; text-decoration: none; letter-spacing: -.01em; }
-.brand svg { width: 2rem; height: 2rem; }
-.cube { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linejoin: round; }
-.cube--inner { opacity: .55; }
-.hero { padding-block: clamp(3rem, 10vw, 6.5rem) clamp(2.5rem, 7vw, 4.5rem); }
+.brand { display: inline-block; line-height: 0; }
+.brand img { width: auto; height: 2.125rem; }
+.hero { padding-block: clamp(3rem, 10vw, 6.5rem) clamp(2.5rem, 7vw, 4.5rem); display: grid; gap: 2.5rem; align-items: center; }
+.hero__mark { display: none; }
+.hero__mark img { width: 100%; height: auto; }
+@media (min-width: 48rem) { .hero { grid-template-columns: 1fr 13.75rem; } .hero__mark { display: block; } }
 .eyebrow { font-size: .8125rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--accent-text); margin-bottom: 1rem; }
 h1 { font-size: clamp(2.5rem, 7vw, 4.25rem); line-height: 1.05; letter-spacing: -.03em; font-weight: 700; max-width: 14ch; }
 .lead { margin-top: 1.5rem; font-size: clamp(1.125rem, 2.2vw, 1.3125rem); color: var(--muted); max-width: 38rem; }
