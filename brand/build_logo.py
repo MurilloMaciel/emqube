@@ -13,7 +13,7 @@ from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
 
 ROOT = Path(__file__).resolve().parent
-OUT = ROOT.parent / "assets" / "logo"
+OUT = ROOT.parent / "docs" / "assets" / "logo"
 FONT = ROOT / "fonts" / "RussoOne-Regular.woff2"
 
 # Paleta provisória (marinho + âmbar). "dark" é para fundos escuros.
@@ -111,7 +111,7 @@ def build():
     # Favicon: símbolo liso numa caixa quadrada.
     m, mw, mh = mark(PALETTES["light"], False)
     pad = (mh - mw) / 2
-    (ROOT.parent / "favicon.svg").write_text(svg(mh, mh, "", f'<g transform="translate({pad:.2f} 0)">{m}</g>', "EmQube"))
+    (ROOT.parent / "docs" / "favicon.svg").write_text(svg(mh, mh, "", f'<g transform="translate({pad:.2f} 0)">{m}</g>', "EmQube"))
 
 if __name__ == "__main__":
     build()

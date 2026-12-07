@@ -1,6 +1,6 @@
 # emqubestudio.com
 
-Site institucional da EmQube (EMQUBE TECNOLOGIA E SERVICOS LTDA), publicado no GitHub Pages com o domínio `emqubestudio.com` (arquivo `CNAME`).
+Site institucional da EmQube (EMQUBE TECNOLOGIA E SERVICOS LTDA), publicado no GitHub Pages a partir da pasta `docs/` (Settings → Pages → branch `main`, pasta `/docs`), com o domínio `emqubestudio.com` (arquivo `docs/CNAME`). `brand/` e este README ficam fora do site.
 
 HTML e CSS estáticos, sem build e sem requisições externas.
 
@@ -16,5 +16,5 @@ HTML e CSS estáticos, sem build e sem requisições externas.
 
 - Símbolo: cubo isométrico com dois Ms encaixados (M³, de Murillo Minuscoli Maciel), com versão lisa (favicon e tamanhos pequenos) e versão com grade de pixels (tamanhos grandes).
 - Lettering: **Russo One** (SIL Open Font License 1.1, uso comercial livre), convertida em contornos no SVG; o "Q" é o "O" da fonte com a barra de acento. Licença em `brand/fonts/OFL-RussoOne.txt`.
-- Arquivos em `assets/logo/`: `emqube-logo*.svg` (símbolo + nome), `emqube-mark*.svg` (só o símbolo), `-grid` (com grade), `-dark` (para fundo escuro). `favicon.svg` na raiz.
+- Arquivos em `docs/assets/logo/`: `emqube-logo*.svg` (símbolo + nome), `emqube-mark*.svg` (só o símbolo), `-grid` (com grade), `-dark` (para fundo escuro). `docs/favicon.svg`.
 - Gerados por `python3 brand/build_logo.py` (requer `pip install fonttools brotli`). **Cores provisórias** (marinho + âmbar): para trocar a paleta, edite `PALETTES` no script e rode de novo.
