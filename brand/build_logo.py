@@ -19,43 +19,51 @@ FONT = ROOT / "fonts" / "RussoOne-Regular.woff2"
 # Paleta provisória (marinho + âmbar). "dark" é para fundos escuros.
 PALETTES = {
     "light": {"ink": "#0c1631", "band1": "#fbefd2", "band2": "#f0ae1c",
-              "top": ["#fdf3dc", "#f8d77f", "#f0ae1c", "#c98510"],
-              "accent": "#f0ae1c", "grid": "#0c1631"},
+              "top": ["#fdf3dc", "#f9e2a6", "#f5c96a", "#f0ae1c", "#dc9a15", "#c98510"],
+              "accent": "#f0ae1c", "grid": "#8d97ab"},
     "dark":  {"ink": "#26365f", "band1": "#fbefd2", "band2": "#f0ae1c",
-              "top": ["#fdf3dc", "#f8d77f", "#f0ae1c", "#c98510"],
-              "accent": "#f0ae1c", "grid": "#000000", "text": "#f4f1ea"},
+              "top": ["#fdf3dc", "#f9e2a6", "#f5c96a", "#f0ae1c", "#dc9a15", "#c98510"],
+              "accent": "#f0ae1c", "grid": "#8d97ab", "text": "#f4f1ea"},
 }
 
 BAR = (0.40, 0.62, 0.20, 0.86)  # x0, y0, largura, x1 (frações do O)
 C, S = 0.8660254, 0.5   # cos 30°, sin 30°
-N = 16                   # células por face
+N = 12                   # células por face (como no desenho original)
 
 def face(inner, matrix):
     return f'<g transform="matrix({matrix})">{inner}</g>'
 
+R = 13                   # linhas das faces laterais: no desenho elas têm 12 colunas e 13 linhas
+
 def side_pattern(p):
-    # Faixas em "Γ" (canto no alto da borda externa). Lado a lado, as duas faces formam os Ms encaixados.
-    # Faixa externa: "Γ" (as duas faces juntas formam o M de fora, com o V na aresta da frente).
-    # Faixa interna: "Π" (perna na borda externa e perna na aresta da frente: as duas faces
-    # juntas formam o M de dentro, com a perna do meio larga).
-    return (f'<rect width="{N}" height="{N}" fill="{p["ink"]}"/>'
-            f'<path d="M2 2H{N}V4H4V{N}H2Z" fill="{p["band1"]}"/>'
-            f'<path d="M6 6H{N}V{N}H{N-2}V8H8V{N}H6Z" fill="{p["band2"]}"/>')
+    # Face esquerda numa grade de N colunas × R linhas, achatada para caber na face quadrada
+    # (a direita é o espelho). Colunas, da borda externa à aresta da frente:
+    # 2 escuras, 2 da faixa externa, 2 escuras, 2 da faixa interna, 3 escuras, 1 da perna do meio.
+    # Linhas: 2 escuras, 2 da faixa externa, 2 escuras, 2 da faixa interna, 1 escura, 4 da perna.
+    # Faixa externa: "Γ" até a aresta da frente (as duas faces formam o M de fora, com o V na aresta).
+    # Faixa interna: "Γ" + perna de 1 célula junto à aresta (as duas faces formam o M de dentro,
+    # com a perna do meio de 2 células centrada na aresta).
+    return (f'<g transform="scale(1 {N/R:.6f})">'
+            f'<rect width="{N}" height="{R}" fill="{p["ink"]}"/>'
+            f'<path d="M2 2H{N}V4H4V{R}H2Z" fill="{p["band1"]}"/>'
+            f'<path d="M6 6H{N}V8H8V{R}H6Z" fill="{p["band2"]}"/>'
+            f'<rect x="{N-1}" y="9" width="1" height="{R-9}" fill="{p["band2"]}"/></g>')
 
 def top_pattern(p):
     t = p["top"]; h = N / len(t)
     return "".join(f'<rect y="{i*h}" width="{N}" height="{h}" fill="{c}"/>' for i, c in enumerate(t))
 
-def grid_lines(p):
-    d = "".join(f"M{i} 0V{N}M0 {i}H{N}" for i in range(1, N))
-    return f'<path d="{d}" stroke="{p["grid"]}" stroke-opacity=".18" stroke-width=".07" fill="none"/>'
+def grid_lines(p, rows=N):
+    d = "".join(f"M{i} 0V{N}" for i in range(1, N)) + "".join(f"M0 {i*N/rows:.4f}H{N}" for i in range(1, rows))
+    return f'<path d="{d}" stroke="{p["grid"]}" stroke-opacity=".55" stroke-width=".05" fill="none"/>'
 
 def mark(p, grid=False):
     """Cubo isométrico. Caixa: largura 2·N·cos30, altura 2·N."""
     g = grid_lines(p) if grid else ""
+    gs = grid_lines(p, R) if grid else ""
     w = N * C
-    left = face(side_pattern(p) + g, f"{C} {S} 0 1 0 {N*S}")
-    right = face(f'<g transform="translate({N} 0) scale(-1 1)">{side_pattern(p)}</g>' + g,
+    left = face(side_pattern(p) + gs, f"{C} {S} 0 1 0 {N*S}")
+    right = face(f'<g transform="translate({N} 0) scale(-1 1)">{side_pattern(p)}</g>' + gs,
                  f"{C} {-S} 0 1 {w} {N}")
     top = face(top_pattern(p) + g, f"{C} {-S} {C} {S} 0 {N*S}")
     return top + left + right, 2 * w, 2 * N
