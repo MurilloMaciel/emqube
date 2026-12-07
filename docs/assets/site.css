@@ -32,6 +32,7 @@ section { padding-block: clamp(2rem, 6vw, 3.5rem); border-top: 1px solid var(--b
 h2 { font-size: 1.5rem; letter-spacing: -.01em; margin-bottom: 1.5rem; }
 .app { display: grid; grid-template-columns: auto 1fr; gap: 1.25rem 1.5rem; align-items: start; padding: clamp(1.25rem, 4vw, 2rem); background: var(--surface); border: 1px solid var(--border); border-radius: 1rem; }
 .app img { width: 4.5rem; height: 4.5rem; border-radius: 1rem; }
+.app + .app { margin-top: 1rem; }
 .app h3 { font-size: 1.25rem; }
 .app p { color: var(--muted); margin-top: .25rem; }
 .links { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; }
@@ -40,7 +41,7 @@ h2 { font-size: 1.5rem; letter-spacing: -.01em; margin-bottom: 1.5rem; }
 .store-badge { display: block; line-height: 0; border-radius: .5rem; }
 .store-badge img { display: block; width: auto; max-width: none; height: var(--badge-h); }
 @media (min-width: 600px) { .stores__row { --badge-h: 52px; } }
-.app .more { margin-top: .5rem; }
+.app .more { margin-top: .5rem; font-size: .9375rem; }
 .app .more a { color: var(--accent-text); font-weight: 600; text-decoration: none; }
 .app .more a:hover { text-decoration: underline; }
 .btn { display: inline-flex; align-items: center; min-height: 2.75rem; height: 44px; padding: .5rem 1.125rem; border: 1px solid var(--border); border-radius: .625rem; text-decoration: none; font-weight: 600; font-size: 1rem; }
